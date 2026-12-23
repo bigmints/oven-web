@@ -47,7 +47,7 @@
         ]
       },
       "stars": 1,
-      "starsUpdatedAt": "2026-12-22T11:40:58.943Z",
+      "starsUpdatedAt": "2026-12-23T11:32:14.201Z",
       "readme": {
         "source": "https://github.com/bigmints/ubot/blob/3750b6fc29b7f15adf4d720836caf79042f9a883/README.md",
         "paragraphs": [
@@ -265,8 +265,8 @@
           }
         ]
       },
-      "stars": 4005,
-      "starsUpdatedAt": "2026-12-22T11:40:59.718Z",
+      "stars": 4006,
+      "starsUpdatedAt": "2026-12-23T11:32:14.893Z",
       "readme": {
         "source": "https://github.com/remvze/moodist/blob/11c0be2200116a3635880d600fd6953899cc51a3/README.md",
         "paragraphs": [
@@ -338,8 +338,8 @@
           }
         ]
       },
-      "stars": 9029,
-      "starsUpdatedAt": "2026-12-22T11:41:00.054Z",
+      "stars": 9030,
+      "starsUpdatedAt": "2026-12-23T11:32:15.193Z",
       "readme": {
         "source": "https://github.com/xitanggg/open-resume/blob/4f8255a2c763479837f69f1dccf2a3338730cd79/README.md",
         "paragraphs": [
@@ -410,7 +410,7 @@
         ]
       },
       "stars": 8296,
-      "starsUpdatedAt": "2026-12-22T11:41:00.374Z",
+      "starsUpdatedAt": "2026-12-23T11:32:15.511Z",
       "readme": {
         "source": "https://github.com/joemccann/dillinger/blob/17010b79c18553cf9c1757c297e128f9b950c9be/README.md",
         "paragraphs": [
@@ -489,7 +489,7 @@
         ]
       },
       "stars": 337,
-      "starsUpdatedAt": "2026-12-22T11:41:00.723Z",
+      "starsUpdatedAt": "2026-12-23T11:32:15.823Z",
       "readme": {
         "source": "https://github.com/scratchfoundation/scratch-editor/blob/ce118023c9b1da401ac0612ab24e743c9ab5e7a1/README.md",
         "paragraphs": [
@@ -591,8 +591,8 @@
           "Inspect results immediately"
         ]
       },
-      "stars": 36826,
-      "starsUpdatedAt": "2026-12-22T11:41:01.047Z"
+      "stars": 36839,
+      "starsUpdatedAt": "2026-12-23T11:32:16.139Z"
     },
     {
       "id": "actual-budget",
@@ -682,8 +682,8 @@
           "Review spending plans"
         ]
       },
-      "stars": 30983,
-      "starsUpdatedAt": "2026-12-22T11:41:01.416Z"
+      "stars": 31003,
+      "starsUpdatedAt": "2026-12-23T11:32:16.489Z"
     },
     {
       "id": "memos",
@@ -773,8 +773,8 @@
           "Keep notes in local app storage"
         ]
       },
-      "stars": 65244,
-      "starsUpdatedAt": "2026-12-22T11:41:01.765Z"
+      "stars": 65257,
+      "starsUpdatedAt": "2026-12-23T11:32:16.791Z"
     },
     {
       "id": "audiobookshelf",
@@ -865,8 +865,8 @@
           "Keep library settings between launches"
         ]
       },
-      "stars": 15412,
-      "starsUpdatedAt": "2026-12-22T11:41:02.081Z"
+      "stars": 15431,
+      "starsUpdatedAt": "2026-12-23T11:32:17.088Z"
     },
     {
       "id": "navidrome",
@@ -957,8 +957,8 @@
           "Play music in the browser"
         ]
       },
-      "stars": 25476,
-      "starsUpdatedAt": "2026-12-22T11:41:02.364Z"
+      "stars": 25500,
+      "starsUpdatedAt": "2026-12-23T11:32:17.355Z"
     },
     {
       "id": "excalidraw",
@@ -1049,8 +1049,8 @@
           "Export drawings"
         ]
       },
-      "stars": 137857,
-      "starsUpdatedAt": "2026-12-22T11:41:02.635Z"
+      "stars": 137916,
+      "starsUpdatedAt": "2026-12-23T11:32:17.694Z"
     },
     {
       "id": "draw-io",
@@ -1144,8 +1144,8 @@
           "Save or export diagram files"
         ]
       },
-      "stars": 10004,
-      "starsUpdatedAt": "2026-12-22T11:41:02.966Z"
+      "stars": 10016,
+      "starsUpdatedAt": "2026-12-23T11:32:18.013Z"
     },
     {
       "id": "omni-tools",
@@ -1241,8 +1241,8 @@
         ],
         "features": []
       },
-      "stars": 10973,
-      "starsUpdatedAt": "2026-12-22T11:41:03.289Z"
+      "stars": 10978,
+      "starsUpdatedAt": "2026-12-23T11:32:18.340Z"
     },
     {
       "id": "dienius",
@@ -1338,7 +1338,7 @@
         "features": []
       },
       "stars": 0,
-      "starsUpdatedAt": "2026-12-22T11:41:03.609Z"
+      "starsUpdatedAt": "2026-12-23T11:32:18.672Z"
     },
     {
       "id": "web-chess",
@@ -1442,7 +1442,7 @@
         "features": []
       },
       "stars": 10,
-      "starsUpdatedAt": "2026-12-22T11:41:03.965Z"
+      "starsUpdatedAt": "2026-12-23T11:32:19.000Z"
     },
     {
       "id": "pdfcraft",
@@ -1540,8 +1540,8 @@
           "Separate specific pages or divide by page ranges"
         ]
       },
-      "stars": 10031,
-      "starsUpdatedAt": "2026-12-22T11:41:04.314Z"
+      "stars": 10036,
+      "starsUpdatedAt": "2026-12-23T11:32:19.332Z"
     },
     {
       "id": "mochord",
@@ -1637,8 +1637,8 @@
         ],
         "features": []
       },
-      "stars": 189,
-      "starsUpdatedAt": "2026-12-22T11:41:04.641Z"
+      "stars": 190,
+      "starsUpdatedAt": "2026-12-23T11:32:19.622Z"
     },
     {
       "id": "tela",
@@ -1737,7 +1737,7 @@
         "features": []
       },
       "stars": 36,
-      "starsUpdatedAt": "2026-12-22T11:41:04.933Z"
+      "starsUpdatedAt": "2026-12-23T11:32:19.892Z"
     },
     {
       "id": "shotcandy",
@@ -1834,8 +1834,8 @@
         ],
         "features": []
       },
-      "stars": 75,
-      "starsUpdatedAt": "2026-12-22T11:41:05.280Z"
+      "stars": 76,
+      "starsUpdatedAt": "2026-12-23T11:32:20.143Z"
     },
     {
       "id": "habit-tracker",
@@ -1933,7 +1933,7 @@
         "features": []
       },
       "stars": 0,
-      "starsUpdatedAt": "2026-12-22T11:41:05.695Z"
+      "starsUpdatedAt": "2026-12-23T11:32:20.429Z"
     },
     {
       "id": "smart-study-timer",
@@ -2031,7 +2031,7 @@
         "features": []
       },
       "stars": 0,
-      "starsUpdatedAt": "2026-12-22T11:41:06.045Z"
+      "starsUpdatedAt": "2026-12-23T11:32:20.745Z"
     },
     {
       "id": "chinese-flashcards",
@@ -2130,7 +2130,7 @@
         "features": []
       },
       "stars": 1,
-      "starsUpdatedAt": "2026-12-22T11:41:06.368Z"
+      "starsUpdatedAt": "2026-12-23T11:32:21.034Z"
     }
   ]
 }
