@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { verifyRegistry } from "./recipe-registry.mjs";
 import { productPreview } from "./product-preview.mjs";
 import { homeArtwork, homeJourney, homeAssistance } from "./home-visuals.mjs";
 import { readmeSection, legalSection, projectActions, projectCredit } from "./app-details.mjs";
@@ -35,6 +36,7 @@ if (
     "Publishing requires siteUrl, downloadUrl and releaseVersion in site/config.json. Configure a real release first.",
   );
 }
+verifyRegistry(catalog);
 const rawBase =
   process.env.SITE_BASE_PATH ||
   (config.siteUrl ? new URL(config.siteUrl).pathname : "/");
@@ -46,6 +48,8 @@ const base = rawBase;
 const output = path.join(root, "site-dist");
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
+await cp(path.join(root, "catalog/recipes"), path.join(output, "catalog/recipes"), { recursive: true });
+await copyFile(path.join(root, "catalog/recipe-key.pub"), path.join(output, "catalog/recipe-key.pub"));
 const esc = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -113,6 +117,8 @@ const supportSummary = (app) => {
   const c = app.compatibility;
   if (c.status === "verified")
     return `We tested this app with PicoRunner ${esc(c.launcherVersion)} on ${esc(c.platform)}.`;
+  if (c.status === "source-reviewed" && c.recipe)
+    return "The source and setup recipe have been reviewed. Runtime verification for a published desktop release is pending.";
   if (c.status === "source-reviewed")
     return "The README and launch scripts have been reviewed. A complete PicoRunner installation and usability check has not been recorded.";
   if (c.status === "blocked")
@@ -256,7 +262,7 @@ for (const app of catalog.apps) {
       app.name,
       displayDescription(app),
       route,
-      `<main id="main" class="detail wrap"><a class="text-link" href="${href("apps/")}">← Apps</a><div class="detail-grid"><article><span class="eyebrow">${esc(app.category)}</span><h1>${esc(app.name)}</h1>${projectCredit(app)}<p class="lead">${esc(displayDescription(app))}</p><p class="app-use-case"><strong>Good for:</strong> ${esc(app.editorial.bestFor)}</p><a class="button secondary mobile-install" href="#get-app">${c.status === "blocked" ? "See availability" : `Get ${esc(app.name)}`} ↓</a>${projectActions(app)}<div class="project-popularity">${starLink(app)}</div>${readmeSection(app)}<h2>Before you install</h2><ul>${displayRequirements(app).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>${legalSection(app)}<details class="technical-details"><summary>Source and compatibility evidence</summary><p class="status ${c.status}">${statusLabel[c.status]}</p><p>${supportSummary(app)}</p>${c.checkedAt ? `<p>Last checked ${esc(c.checkedAt)}.</p>` : ""}${evidence}</details></article><aside class="install-panel" id="get-app"><span class="eyebrow">${c.status === "blocked" ? "NOT AVAILABLE" : "GET THE APP"}</span><h2>${c.status === "blocked" ? `${esc(app.name)} is not in PicoRunner yet.` : `Get ${esc(app.name)}.`}</h2>${installAction}${ratingForm(app)}</aside></div></main>`,
+      `<main id="main" class="detail wrap"><a class="text-link" href="${href("apps/")}">← Apps</a><div class="detail-grid"><article><span class="eyebrow">${esc(app.category)}</span><h1>${esc(app.name)}</h1>${projectCredit(app)}<p class="lead">${esc(displayDescription(app))}</p><p class="app-use-case"><strong>Good for:</strong> ${esc(app.editorial.bestFor)}</p><a class="button secondary mobile-install" href="#get-app">${c.status === "blocked" ? "See availability" : `Get ${esc(app.name)}`} ↓</a>${projectActions(app)}<div class="project-popularity">${starLink(app)}</div>${readmeSection(app)}<h2>Before you install</h2>${c.recipe ? `<p>PicoRunner maintains a setup recipe for <a href="${esc(app.repository)}/tree/${esc(c.commit)}">revision ${esc(c.commit.slice(0, 7))}</a>. Compatible versions of PicoRunner verify the <a href="${href(c.recipe)}">signed setup recipe</a> and install the app without an AI provider. Older versions may use the default branch.</p>` : ""}<ul>${displayRequirements(app).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>${legalSection(app)}<details class="technical-details"><summary>Source and compatibility evidence</summary><p class="status ${c.status}">${statusLabel[c.status]}</p><p>${supportSummary(app)}</p>${c.checkedAt ? `<p>Last checked ${esc(c.checkedAt)}.</p>` : ""}${evidence}</details></article><aside class="install-panel" id="get-app"><span class="eyebrow">${c.status === "blocked" ? "NOT AVAILABLE" : "GET THE APP"}</span><h2>${c.status === "blocked" ? `${esc(app.name)} is not in PicoRunner yet.` : `Get ${esc(app.name)}.`}</h2>${installAction}${ratingForm(app)}</aside></div></main>`,
     ),
   );
 }
@@ -287,21 +293,21 @@ const developerDocsContent = `<main id="main" class="developer-docs">
     <div>
       <p class="docs-breadcrumb"><span>For developers and creators</span><span aria-hidden="true">/</span><span>Share your app</span></p>
       <h1>Help more people use<br>what you build.</h1>
-      <p class="docs-summary">You’ve built something useful. Help it reach the people it was made for, including those who have never opened a terminal. PicoRunner gives your community a way to install and open your app, with a direct link back to your work.</p>
+      <p class="docs-summary">PicoRunner handpicks public web apps and maintains installation recipes for the collection. Your project can be listed without a README button or any changes to your repository.</p>
     </div>
-    <div class="docs-actions"><a class="button primary" href="#agent">Start with your coding agent ${icon("arrow")}</a><a class="text-link" href="#manifest">Set it up yourself ${icon("arrow")}</a></div>
+    <div class="docs-actions"><a class="button primary" href="#manifest">Write a manifest ${icon("arrow")}</a><a class="text-link" href="#readme-button">Create an optional button ${icon("arrow")}</a></div>
   </section>
 
       <section id="why-picorunner" class="docs-section">
         <p class="docs-kicker">What you get</p>
         <h2>A shorter path from sharing to trying.</h2>
         <div class="developer-value-grid">
-          <article>${icon("link")}<h3>A link people can act on.</h3><p>Add a launch button to your README, or share its link with your community. People open your project in PicoRunner and choose whether to install it.</p></article>
+          <article>${icon("link")}<h3>A link people can act on.</h3><p>Share a launch link directly or add an optional README button. People open your project in PicoRunner and choose whether to install it.</p></article>
           <article>${icon("download")}<h3>Your setup, made repeatable.</h3><p>Describe your app’s requirements and launch steps in one file. PicoRunner uses them to prepare the app on each person’s computer.</p></article>
           <article>${icon("check")}<h3>Welcome a wider community.</h3><p>Invite people who care about what your app does, whatever their technical experience. Give them a path to trying your work and sharing useful feedback.</p></article>
           <article>${icon("folder")}<h3>Your work gets the credit.</h3><p>Your code and community stay on GitHub. Catalog pages link to the original repository, credit the project, share its README, display its license, and invite people to star it.</p></article>
         </div>
-        <div class="faq-list"><details><summary>Can I share an app I built with AI?</summary><p>Yes. Experienced developers, first-time builders, and vibe coders are all welcome. Your project needs to be public and work with PicoRunner’s setup. Follow the <a href="#overview">steps below</a> to prepare it, test it, and add a launch button.</p></details><details><summary>Does my app need to be in the collection first?</summary><p>No. You can share a launch link to a public GitHub project directly. People can review it in PicoRunner before installing. Being featured in the collection is a separate review.</p></details></div>
+        <div class="faq-list"><details><summary>Can I share an app I built with AI?</summary><p>Yes. Experienced developers, first-time builders, and vibe coders are all welcome. Your project needs to be public and work with PicoRunner’s setup. Follow the <a href="#overview">steps below</a> to prepare it, test it, and share a link if you like.</p></details><details><summary>Does my app need to be in the collection first?</summary><p>No. You can share a launch link to a public GitHub project directly. People can review it in PicoRunner before installing. Being featured in the collection is a separate review.</p></details></div>
         <p class="docs-caption">Share directly with a launch link as soon as your app is ready. Catalog listings are curated separately; a listing is not required to use the launch button.</p>
       </section>
 
@@ -312,7 +318,7 @@ const developerDocsContent = `<main id="main" class="developer-docs">
         <ol class="docs-quickstart">
           <li><span>1</span><div><strong>Add the manifest</strong><p>Tell PicoRunner what your app needs and how to open it.</p></div></li>
           <li><span>2</span><div><strong>Test in PicoRunner</strong><p>Install it from scratch, open it, and try an update.</p></div></li>
-          <li><span>3</span><div><strong>Add the launch button</strong><p>Let people open your project in PicoRunner from its README.</p></div></li>
+          <li><span>3</span><div><strong>Share a button if you like</strong><p>Let people open your project in PicoRunner from its README.</p></div></li>
         </ol>
       </section>
 
@@ -356,13 +362,13 @@ const developerDocsContent = `<main id="main" class="developer-docs">
           <li><span aria-hidden="true">03</span><div><strong>Check that the app works</strong><p>Confirm that the health check detects a ready service, then complete a primary task in the app to check the user experience.</p></div></li>
           <li><span aria-hidden="true">04</span><div><strong>Test an update</strong><p>Update the app and check that its saved files and data are still there.</p></div></li>
         </ol>
-        <div class="docs-note"><strong>Ready to share?</strong> Add the launch button below and invite your community to try your app. The curated collection has a separate review.</div>
+        <div class="docs-note"><strong>Ready to share?</strong> You can share a link directly. We review apps for the collection separately.</div>
       </section>
 
       <section id="readme-button" class="docs-section">
-        <p class="docs-kicker">Step 4</p>
+        <p class="docs-kicker">Optional</p>
         <h2>Add “Launch on PicoRunner”</h2>
-        <p>Paste your public GitHub link below. Add the button to your README so people can review and install your app in PicoRunner.</p>
+        <p>If you maintain the project and want a README button, paste its public GitHub URL below.</p>
         <form class="badge-generator docs-badge-generator" id="badge-generator">
           <label for="badge-repository">GitHub repository URL</label>
           <div><input id="badge-repository" type="url" inputmode="url" placeholder="https://github.com/owner/repository" required><button type="submit">Generate badge</button></div>
@@ -376,7 +382,7 @@ const developerDocsContent = `<main id="main" class="developer-docs">
         <p class="docs-kicker">Before publishing</p>
         <h2>Final review</h2>
         <ul>
-          <li>The repository is public and the default branch contains <code>picorunner.toml</code>.</li>
+          <li>For a project you maintain, put your optional <code>picorunner.toml</code> on the default branch. The PicoRunner team maintains recipes for curated apps separately.</li>
           <li>Every setup and launch command works from a clean checkout.</li>
           <li>The service binds only to <code>127.0.0.1</code>.</li>
           <li>The health check proves the app and its required data service are ready.</li>
@@ -431,7 +437,7 @@ const api = {
     downloadUrl: config.downloadUrl,
     releaseVersion: config.releaseVersion,
     installBehavior:
-      "Opens review only; requires confirmation in PicoRunner. Default branch installation is not commit-pinned.",
+      "Opens review only; requires confirmation in PicoRunner. Compatible desktop builds download and verify signed recipes and install the reviewed commit. Older builds may use the default branch.",
   },
   apps: catalog.apps.map((app) => ({
     ...app,

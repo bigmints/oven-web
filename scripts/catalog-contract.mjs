@@ -16,7 +16,11 @@ export function installUrl(app) {
 export function agentCommand(app) {
   return `open '${installUrl(app)}'`;
 }
-export function validateCatalog(catalog) {
+// These licenses allow reuse subject to their notice and other conditions.
+// Older listings keep their individual license disclosures.
+const curatedLicenses = new Set(["MIT", "ISC", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "0BSD"]);
+
+export function validateCatalog(catalog, previous) {
   const errors = [];
   if (catalog.schemaVersion !== 1 || !Array.isArray(catalog.apps))
     return ["Expected schemaVersion 1 and apps array"];
@@ -95,6 +99,16 @@ export function validateCatalog(catalog) {
     if (e?.assetLicenses !== undefined && (!Array.isArray(e.assetLicenses) || e.assetLicenses.length > 8 ||
       e.assetLicenses.some(license => !license || !texts([license.name, license.summary], 2) || !https(license.source))))
       fail("asset licenses need a name, summary and public HTTPS source");
+    const newProject = previous && !previous.apps.some(old =>
+      old.id === app.id && old.repository.toLowerCase() === app.repository.toLowerCase());
+    if (newProject || c.recipe !== undefined) {
+      if (!["source-reviewed", "verified"].includes(c.status) ||
+          !curatedLicenses.has(e?.license) || !pinnedSource(e?.licenseSource) ||
+          typeof e?.copyright !== "string" || !e.copyright.trim())
+        fail("curated apps require source review, a permissive license, its pinned source and copyright notice");
+      if (c.recipe !== `catalog/recipes/${app.id}.toml`)
+        fail("curated apps require their matching PicoRunner TOML recipe path");
+    }
     if (c.status === "blocked" && !e?.availability?.trim())
       fail("unavailable apps need a plain-language availability explanation");
     if (

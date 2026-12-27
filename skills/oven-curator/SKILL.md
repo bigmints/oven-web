@@ -7,9 +7,13 @@ description: Curate consumer-grade open-source apps for PicoRunner by researchin
 
 Build a collection ordinary people would download PicoRunner to use: personal photos and media, music, reading, recipes, journaling, learning, creativity, personal finance, wellbeing and everyday productivity. Exclude developer tools, API clients, database designers, formatters, coding utilities, DevOps dashboards and homelab administration. Relabeling a developer tool as Productivity does not make it a consumer app. Prefer a small set of distinctive, useful apps with understandable setup over a long list of popular repositories. PicoRunner is the public name of the macOS desktop app whose internal identifier remains `com.nodelauncher.app`.
 
+## Manual listings
+
+Source new apps from public repositories with permissive licenses. Verify the license text and copyright at the exact commit. Maintain the TOML in oven-web and sign the recipe index for the reviewed revision using [the manual workflow](../../docs/manual-curation.md). Do not open pull requests or contact maintainers to request a badge. Upstream authors can choose to share one independently.
+
 ## Automation scope
 
-The owner now curates the public collection manually. The former daily job on ubot-server must not publish catalog changes. Work in `/root/projects/oven-web` against `bigmints/oven-web` only when the owner asks for curation. Read [references/daily-curation.md](references/daily-curation.md) for historical context. Do not alter deployment code, site configuration, credentials, other repositories or the scheduler. Linux source checks do not establish macOS PicoRunner runtime compatibility.
+The owner now curates the public collection manually. The former daily job on ubot-server must not publish catalog changes. Use a current checkout of `bigmints/oven-web` when the owner asks for curation. Read [references/daily-curation.md](references/daily-curation.md) for historical context. Do not alter deployment code, site configuration, credentials, other repositories or the scheduler. Linux source checks do not establish macOS PicoRunner runtime compatibility.
 
 ## Find the working catalog
 

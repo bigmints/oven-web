@@ -36,6 +36,12 @@ test("all app details expose README excerpts, legal information and GitHub actio
     assert(app.readme.paragraphs.length);
     assert(html.includes(readmeSection(app)));
     assert(html.includes(legalSection(app)));
+    if (app.compatibility.recipe) {
+      assert(html.includes(`${app.repository}/tree/${app.compatibility.commit}`));
+      assert(html.includes("without an AI provider"));
+      assert(html.includes(app.compatibility.recipe));
+      assert(html.includes("Older versions"));
+    }
     assert(html.includes(projectActions(app)));
     assert(html.indexOf('License and legal') < html.indexOf('<details class="technical-details">'));
     assert(html.includes('rel="noopener noreferrer"'));
@@ -258,5 +264,59 @@ test("root and project Pages builds have working local links and per-app command
       cwd: root,
       env: { ...process.env, SITE_BASE_PATH: "/" },
     });
+  }
+});
+
+test("manual additions require a permissive pinned license and a matching recipe", () => {
+  const sample = catalog.apps.find(app => app.id === "recipe-jar");
+  const previous = { schemaVersion: 1, apps: [] };
+  const validate = app => validateCatalog({schemaVersion: 1, apps: [app]}, previous);
+  assert.deepEqual(validate(sample), []);
+  for (const change of [
+    app => { app.editorial.license = "AGPL-3.0"; },
+    app => { delete app.editorial.licenseSource; },
+    app => { delete app.editorial.copyright; },
+    app => { delete app.compatibility.recipe; },
+    app => { app.compatibility.recipe = "https://example.org/recipe.toml"; },
+    app => { app.compatibility.recipe = "catalog/recipes/../unreviewed.toml"; },
+    app => { app.compatibility.status = "unverified"; },
+  ]) {
+    const app = structuredClone(sample);
+    change(app);
+    assert(validate(app).some(error => error.includes("curated apps")));
+  }
+  assert.deepEqual(validateCatalog(catalog, catalog), []);
+});
+
+test("signed recipe index binds repository, pin and exact TOML, independently of stars", async () => {
+  const { entriesFor, signIndex, verifyIndex, verifyRegistry } = await import("./recipe-registry.mjs");
+  const { generateKeyPairSync } = await import("node:crypto");
+  const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+  const entries = entriesFor(catalog);
+  const signed = Buffer.from(signIndex(entries, privateKey, 1000));
+  assert.equal(verifyIndex(signed, entries, publicKey, 1000), 1000);
+  assert.throws(() => verifyIndex(signed, entries, publicKey, 1000 + 180 * 86400), /expired/);
+  assert.throws(() => verifyIndex(signed, entries, publicKey, 699), /future/);
+  assert.throws(() => verifyIndex(signed, entries), /signature/);
+  const changed = Buffer.from(signed);
+  changed[changed.length - 2] ^= 1;
+  assert.throws(() => verifyIndex(changed, entries, publicKey, 1000), /signature/);
+  for (const field of ["repository", "revision", "sha256", "id"]) {
+    const other = structuredClone(entries);
+    other[0][field] += "1";
+    assert.throws(() => verifyIndex(signed, other, publicKey, 1000), /differ/);
+  }
+  const stats = structuredClone(catalog);
+  const changedApp = stats.apps.find(a => a.compatibility.recipe);
+  changedApp.stars = (changedApp.stars || 0) + 1;
+  changedApp.starsUpdatedAt = new Date().toISOString();
+  assert.equal(verifyRegistry(stats), verifyRegistry(catalog));
+});
+
+test("site ships the signed index and byte-identical recipes", () => {
+  execFileSync(process.execPath, ["scripts/build-site.mjs"], { cwd: root });
+  const recipes = catalog.apps.filter(app => app.compatibility.recipe);
+  for (const file of ["catalog/recipes/index.signed", "catalog/recipe-key.pub", ...recipes.map(app => app.compatibility.recipe)]) {
+    assert.deepEqual(readFileSync(root + "site-dist/" + file), readFileSync(root + file));
   }
 });

@@ -20,7 +20,7 @@ Source-reviewed entries also need `compatibility.launch`: `{ "packagePath": "pac
 
 `source-reviewed` and `verified` require date, commit, license and evidence. `verified` additionally requires platform, launcher version and all six runtime kinds. `blocked` needs an evidence record explaining why. Unknown values stay null. Catalog entries migrated from an existing gallery may remain `unverified`, but new entries should normally receive source review first.
 
-The installed desktop currently fetches the repository default branch, not the recorded verification commit. Always show the tested date/commit and the possibility of upstream drift. Do not describe installations as pinned, reproducible or guaranteed. A future pinned install flow requires a new desktop contract and compatibility testing.
+For new manual listings, set `compatibility.recipe` to `catalog/recipes/<id>.toml` in oven-web and include the pinned license source and copyright. Sign the recipe index after reviewing the exact repository, revision and TOML. Desktop clients verify the signature and recipe digest at install time. The website sends only the repository URL. Older builds may use the default branch. See [manual curation](../../../docs/manual-curation.md).
 
 Generated command: `open 'picorunner://install?repository=https%3A%2F%2Fgithub.com%2Fowner%2Frepository'`.
 Launch only: `open 'picorunner://open'`.

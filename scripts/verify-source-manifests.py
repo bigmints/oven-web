@@ -58,10 +58,21 @@ for app in catalog["apps"]:
             raw = response.read(2 * 1024 * 1024 + 1)
         if len(raw) > 2 * 1024 * 1024:
             raise ValueError("License response too large")
-        detected = json.loads(raw).get("license",{}).get("spdx_id")
+        license_file = json.loads(raw)
+        detected = license_file.get("license",{}).get("spdx_id")
         if detected in (None, "NOASSERTION") or detected != app["editorial"]["license"]:
             raise ValueError("Recorded license does not match the pinned upstream license identification")
-        print(f"PASS {app['id']}: pinned launch manifest matches (not a runtime test)")
+        if c.get("recipe"):
+            if license_file.get("encoding") != "base64":
+                raise ValueError("No readable license file")
+            license_text = base64.b64decode(license_file["content"]).decode("utf-8")
+            pinned_license = f"{app['repository']}/blob/{c['commit']}/{quote(license_file['path'], safe='/')}"
+            if app["editorial"].get("licenseSource") != pinned_license:
+                raise ValueError("License source must match the pinned upstream license file")
+            notice = app["editorial"].get("copyright", "").strip()
+            if not notice or notice not in license_text:
+                raise ValueError("Copyright notice does not match the pinned license")
+        print(f"PASS {app['id']}: pinned package and license match")
     except Exception as error:
         errors.append(f"{app['id']}: {error}")
 if errors:

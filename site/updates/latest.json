@@ -1,11 +1,11 @@
 {
-  "version": "0.3.15",
-  "notes": "PicoRunner 0.3.15: app tabs, per-app settings, and clearer setup.",
-  "pub_date": "2026-10-26T06:35:18.906Z",
+  "version": "0.3.16",
+  "notes": "PicoRunner now downloads signed setup recipes for curated GitHub apps. It verifies the recipe and installs the reviewed source revision without AI setup. Future recipes can be published independently of desktop releases.",
+  "pub_date": "2026-12-27T14:37:34.325Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/bigmints/oven-site/releases/download/v0.3.15/PicoRunner_0.3.15_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRS1VoUkllUEp1L2NEMVNpa005aUsvaUZpQzhrbWt4YnAzL25VaGt4TzRGck5sWEk1WXQ0cVFvWHNVemI2QkV3bUw0bDlvZ1VvU0dPMXMyTVV5anhrMWJ2Tjc0azlIQndvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkyOTk2MzUyCWZpbGU6UGljb1J1bm5lcl8wLjMuMTVfYWFyY2g2NC5hcHAudGFyLmd6CjI5ZGNidzlLSHBaSXErKzFVV2ZyZHpDcmJqblZ2UFdVRys1c0t3YnZvR092c0kyK1c3QXovektUZ3p5QThacTNoc0pHa3FpVlNCbXZFTDgrSmNoZUNBPT0K"
+      "url": "https://github.com/bigmints/oven-site/releases/download/v0.3.16/PicoRunner_0.3.16_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRS1VoUkllUEp1L2N1U2oxRmJmMHRJLzlYREZQNEM2MjJnRUlLSFY3T0dFUmN2UG1ycUxaTU8vS3F3bHg5Vk9WU2hWL2xTbTBremZlVkRUVWZZOFFxMlFLQ2xiYTVkRnc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzgyMjM4CWZpbGU6UGljb1J1bm5lcl8wLjMuMTZfYWFyY2g2NC5hcHAudGFyLmd6CnJETVU2VGRVZndqcTVRZWlUWmVmWE5pNmhrdWdSOCt0dU5wc0M1Z2I0K2lIM1VvM29BOEhSTUlxY254TG5TcE1QWi9PRnFZbi94OEwxV3lIOVM2d0JnPT0K"
     }
   }
 }

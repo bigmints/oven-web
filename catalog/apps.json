@@ -2131,6 +2131,226 @@
       },
       "stars": 1,
       "starsUpdatedAt": "2026-12-27T11:12:04.047Z"
+    },
+    {
+      "id": "kanban-board",
+      "name": "Kanban Board",
+      "description": "Move tasks across a board, set due dates, and merge a teammate’s edits from a shared file.",
+      "category": "Productivity",
+      "tags": [
+        "Tasks",
+        "Planning",
+        "Boards"
+      ],
+      "repository": "https://github.com/NemesLaszlo/Kanban-Board",
+      "packageName": "kanban-board",
+      "preferredScript": "dev",
+      "accent": "#32689f",
+      "glyph": "KB",
+      "editorial": {
+        "reason": "Plan a small project without setting up a shared server. Export a board for a collaborator, then review changes when their copy comes back.",
+        "bestFor": "Planning a project with a small team",
+        "requirements": [
+          "Apple Silicon Mac with macOS 13.5 or later",
+          "Internet access for the initial installation",
+          "Boards are stored in the browser. Export a file for backup or sharing."
+        ],
+        "license": "MIT",
+        "licenseSource": "https://github.com/NemesLaszlo/Kanban-Board/blob/4207602d03d35bb9988391ee0aa11b5015267a75/LICENSE",
+        "copyright": "Copyright (c) 2022-2026 László Nemes",
+        "audience": "consumer",
+        "legalNotes": [
+          "Keep the copyright and MIT permission notice with copies or substantial portions of the software."
+        ]
+      },
+      "compatibility": {
+        "status": "source-reviewed",
+        "checkedAt": "2026-12-27",
+        "commit": "4207602d03d35bb9988391ee0aa11b5015267a75",
+        "platform": null,
+        "launcherVersion": null,
+        "recipe": "catalog/recipes/kanban-board.toml",
+        "launch": {
+          "packagePath": "package.json",
+          "packageName": "kanban-board",
+          "script": "dev",
+          "command": "vite",
+          "packageManager": null
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "source": "https://github.com/NemesLaszlo/Kanban-Board/blob/4207602d03d35bb9988391ee0aa11b5015267a75/package.json",
+            "summary": "The root package provides a Vite development script. The repository includes an npm lockfile."
+          },
+          {
+            "kind": "source",
+            "source": "https://github.com/NemesLaszlo/Kanban-Board/blob/4207602d03d35bb9988391ee0aa11b5015267a75/vite.config.ts",
+            "summary": "Vite builds the board with relative asset paths and a service worker. The preview script serves the built app."
+          },
+          {
+            "kind": "source",
+            "source": "https://github.com/NemesLaszlo/Kanban-Board/blob/4207602d03d35bb9988391ee0aa11b5015267a75/LICENSE",
+            "summary": "The project supplies the MIT license and a copyright notice at the reviewed commit."
+          }
+        ]
+      },
+      "stars": 15,
+      "starsUpdatedAt": "2026-12-27T13:20:22.917012+00:00",
+      "readme": {
+        "source": "https://github.com/NemesLaszlo/Kanban-Board/blob/4207602d03d35bb9988391ee0aa11b5015267a75/README.md",
+        "paragraphs": [
+          "A Kanban board that runs entirely in the browser."
+        ],
+        "features": []
+      }
+    },
+    {
+      "id": "pixel-refiner",
+      "name": "Pixel Refiner",
+      "description": "Turn blurry pixel art into crisp sprites. Detect the grid, adjust colors, and remove backgrounds in batches.",
+      "category": "Creativity",
+      "tags": [
+        "Pixel art",
+        "Sprites",
+        "Images"
+      ],
+      "repository": "https://github.com/HappyOnigiri/PixelRefiner",
+      "packageName": "pixel-refiner",
+      "preferredScript": "dev",
+      "accent": "#8156bd",
+      "glyph": "PR",
+      "editorial": {
+        "reason": "Clean up a folder of icons together instead of redrawing each image one square at a time.",
+        "bestFor": "Preparing sprites and icons",
+        "requirements": [
+          "Apple Silicon Mac with macOS 13.5 or later",
+          "Internet access for the initial installation",
+          "Bring your own artwork. Save the processed files before closing the app."
+        ],
+        "license": "MIT",
+        "licenseSource": "https://github.com/HappyOnigiri/PixelRefiner/blob/347c671ba3bc3b62df31bbf52620cc4d4759738d/LICENSE",
+        "copyright": "Copyright (c) 2026 Happy Onigiri",
+        "audience": "consumer",
+        "legalNotes": [
+          "Keep the copyright and MIT permission notice with copies or substantial portions of the software.",
+          "The web app includes Vercel Analytics and Speed Insights."
+        ]
+      },
+      "compatibility": {
+        "status": "source-reviewed",
+        "checkedAt": "2026-12-27",
+        "commit": "347c671ba3bc3b62df31bbf52620cc4d4759738d",
+        "platform": null,
+        "launcherVersion": null,
+        "recipe": "catalog/recipes/pixel-refiner.toml",
+        "launch": {
+          "packagePath": "package.json",
+          "packageName": "pixel-refiner",
+          "script": "dev",
+          "command": "pnpm exec vite",
+          "packageManager": "pnpm@10.33.0"
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "source": "https://github.com/HappyOnigiri/PixelRefiner/blob/347c671ba3bc3b62df31bbf52620cc4d4759738d/package.json",
+            "summary": "The root package provides a Vite development script. The repository includes a pnpm lockfile."
+          },
+          {
+            "kind": "source",
+            "source": "https://github.com/HappyOnigiri/PixelRefiner/blob/347c671ba3bc3b62df31bbf52620cc4d4759738d/vite.config.ts",
+            "summary": "The Vite build creates the editor and its guide. The project defines a preview script and pins pnpm."
+          },
+          {
+            "kind": "source",
+            "source": "https://github.com/HappyOnigiri/PixelRefiner/blob/347c671ba3bc3b62df31bbf52620cc4d4759738d/LICENSE",
+            "summary": "The project supplies the MIT license and a copyright notice at the reviewed commit."
+          }
+        ]
+      },
+      "stars": 313,
+      "starsUpdatedAt": "2026-12-27T13:20:22.914376+00:00",
+      "readme": {
+        "source": "https://github.com/HappyOnigiri/PixelRefiner/blob/347c671ba3bc3b62df31bbf52620cc4d4759738d/README.md",
+        "paragraphs": [
+          "It removes anti-aliasing, auto-detects pixel grids, makes backgrounds transparent, and supports batch processing of multiple images — all running fast in the browser."
+        ],
+        "features": []
+      }
+    },
+    {
+      "id": "recipe-jar",
+      "name": "Recipe Jar",
+      "description": "Save family recipes, scale the ingredients for dinner, and combine several meals into one shopping list.",
+      "category": "Everyday life",
+      "tags": [
+        "Cooking",
+        "Shopping",
+        "Recipes"
+      ],
+      "repository": "https://github.com/sbmagar13/recipe-jar",
+      "packageName": "recipe-jar",
+      "preferredScript": "dev",
+      "accent": "#33663d",
+      "glyph": "RJ",
+      "editorial": {
+        "reason": "Keep recipe cards in your browser and turn a week of meals into a checklist. Cook mode shows one step at a time.",
+        "bestFor": "Building a personal cookbook",
+        "requirements": [
+          "Apple Silicon Mac with macOS 13.5 or later",
+          "Internet access for the initial installation",
+          "Recipe search and link imports contact external sites. You can also type recipes by hand. Saved cards live in browser storage."
+        ],
+        "license": "MIT",
+        "licenseSource": "https://github.com/sbmagar13/recipe-jar/blob/20090062f7ab7c9b05f23193906c66bb56cc754b/LICENSE",
+        "copyright": "Copyright (c) 2026 Sagar Budhathoki",
+        "audience": "consumer",
+        "legalNotes": [
+          "Keep the copyright and MIT permission notice with copies or substantial portions of the software."
+        ]
+      },
+      "compatibility": {
+        "status": "source-reviewed",
+        "checkedAt": "2026-12-27",
+        "commit": "20090062f7ab7c9b05f23193906c66bb56cc754b",
+        "platform": null,
+        "launcherVersion": null,
+        "recipe": "catalog/recipes/recipe-jar.toml",
+        "launch": {
+          "packagePath": "package.json",
+          "packageName": "recipe-jar",
+          "script": "dev",
+          "command": "vite",
+          "packageManager": null
+        },
+        "evidence": [
+          {
+            "kind": "source",
+            "source": "https://github.com/sbmagar13/recipe-jar/blob/20090062f7ab7c9b05f23193906c66bb56cc754b/package.json",
+            "summary": "The root package provides a Vite development script. The repository includes an npm lockfile."
+          },
+          {
+            "kind": "source",
+            "source": "https://github.com/sbmagar13/recipe-jar/blob/20090062f7ab7c9b05f23193906c66bb56cc754b/vite.config.ts",
+            "summary": "The Vite development server includes the recipe import proxy. The separate container server binds to all interfaces."
+          },
+          {
+            "kind": "source",
+            "source": "https://github.com/sbmagar13/recipe-jar/blob/20090062f7ab7c9b05f23193906c66bb56cc754b/LICENSE",
+            "summary": "The project supplies the MIT license and a copyright notice at the reviewed commit."
+          }
+        ]
+      },
+      "stars": 50,
+      "starsUpdatedAt": "2026-12-27T13:21:17.279190+00:00",
+      "readme": {
+        "source": "https://github.com/sbmagar13/recipe-jar/blob/20090062f7ab7c9b05f23193906c66bb56cc754b/README.md",
+        "paragraphs": [
+          "Paste a recipe link, or just type a dish, and get a clean card: ingredients and steps, nothing else."
+        ],
+        "features": []
+      }
     }
   ]
 }

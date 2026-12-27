@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { verifyRegistry } from "./recipe-registry.mjs";
 import { validateCatalog } from './catalog-contract.mjs';
 
 if (process.env.PICORUNNER_MANUAL_CURATION !== '1') {
@@ -16,17 +17,18 @@ if (!changed.length) { console.log('No curation changes to publish.'); process.e
 const tracked = execFileSync('git', ['diff','HEAD','--name-only','-z'], {encoding:'utf8'}).split('\0').filter(Boolean);
 const untracked = execFileSync('git', ['ls-files','--others','--exclude-standard','-z'], {encoding:'utf8'}).split('\0').filter(Boolean);
 const paths = [...new Set([...tracked, ...untracked])];
-for (const file of paths) if (file !== 'catalog/apps.json' && !/^curation\/reports\/\d{4}-\d{2}-\d{2}(?:-[a-z0-9-]+)?\.md$/.test(file)) throw new Error(`Out-of-scope change: ${file}`);
+for (const file of paths) if (file !== 'catalog/apps.json' && !/^catalog\/recipes\/(?:index\.signed|[a-z0-9-]+\.toml)$/.test(file) && !/^curation\/reports\/\d{4}-\d{2}-\d{2}(?:-[a-z0-9-]+)?\.md$/.test(file)) throw new Error(`Out-of-scope change: ${file}`);
 const catalog = JSON.parse(readFileSync('catalog/apps.json','utf8'));
-const errors = validateCatalog(catalog);
-if (!catalog.apps.length) errors.push('Do not publish an empty catalog');
 const previous = JSON.parse(git('show','HEAD:catalog/apps.json'));
+const errors = validateCatalog(catalog, previous);
+if (!catalog.apps.length) errors.push('Do not publish an empty catalog');
 for (const app of catalog.apps) {
   const prior = previous.apps.find(x => x.id === app.id);
   if (JSON.stringify(prior) !== JSON.stringify(app) && !['source-reviewed','verified','blocked'].includes(app.compatibility.status)) errors.push(`${app.id}: changed entries require source review`);
   if (app.compatibility.status === 'verified' && prior?.compatibility.status !== 'verified') errors.push(`${app.id}: Linux curator cannot promote macOS verification`);
 }
 if (errors.length) throw new Error(errors.join('\n'));
+verifyRegistry(catalog);
 execFileSync('python3',['scripts/verify-source-manifests.py','--changed-only'],{stdio:'inherit'});
 execFileSync(process.execPath,['--test','scripts/site.test.mjs'],{stdio:'inherit'});
 git('fetch','origin','main');
