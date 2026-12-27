@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T14:17:45.105Z",
+  "updatedAt": "2026-12-27T14:47:57.396Z",
   "apps": [
     {
       "id": "youbot",
@@ -119,6 +119,21 @@
     },
     {
       "id": "chinese-flashcards",
+      "average": null,
+      "count": 0
+    },
+    {
+      "id": "kanban-board",
+      "average": null,
+      "count": 0
+    },
+    {
+      "id": "pixel-refiner",
+      "average": null,
+      "count": 0
+    },
+    {
+      "id": "recipe-jar",
       "average": null,
       "count": 0
     }
