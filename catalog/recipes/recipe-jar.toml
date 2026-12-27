@@ -1,0 +1,22 @@
+schema = 1
+name = "Recipe Jar"
+
+[runtime]
+kind = "node"
+version = "24"
+package_manager = "npm"
+
+[[setup.steps]]
+kind = "dependencies"
+locked = true
+
+# The Vite server includes the import proxy and accepts a loopback host.
+[launch]
+command = ["npm", "run", "dev", "--", "--host", "{host}", "--port", "{port}", "--strictPort"]
+host = "127.0.0.1"
+port = 43123
+
+[health]
+type = "http"
+path = "/"
+timeout_seconds = 60

@@ -1,0 +1,24 @@
+schema = 1
+name = "Kanban Board"
+
+[runtime]
+kind = "node"
+version = "26"
+package_manager = "npm"
+
+[[setup.steps]]
+kind = "dependencies"
+locked = true
+
+[[setup.steps]]
+run = ["npm", "run", "build"]
+
+[launch]
+command = ["npm", "run", "preview", "--", "--host", "{host}", "--port", "{port}", "--strictPort"]
+host = "127.0.0.1"
+port = 43121
+
+[health]
+type = "http"
+path = "/"
+timeout_seconds = 60

@@ -1,0 +1,2 @@
+catalog/recipes/*.toml text eol=lf
+catalog/recipes/index.signed text eol=lf

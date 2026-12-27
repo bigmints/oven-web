@@ -1,0 +1,26 @@
+yautLWRZkSuVNq5QXvA0kS2jUO4YATlQyDA3dtu7G5AeWA9LAS1yeXeLB8uax5/WiMuLpYCcZJEd+9RjySpsCA==
+PicoRunner recipes v1
+{
+  "issuedAt": 1798379837,
+  "expiresAt": 1813931837,
+  "recipes": [
+    {
+      "id": "kanban-board",
+      "repository": "https://github.com/NemesLaszlo/Kanban-Board",
+      "revision": "4207602d03d35bb9988391ee0aa11b5015267a75",
+      "sha256": "ddd17f163ecaeddf14dc55a0476ff10ea4c2d29418c9e68163bc73ee50c85bdd"
+    },
+    {
+      "id": "pixel-refiner",
+      "repository": "https://github.com/HappyOnigiri/PixelRefiner",
+      "revision": "347c671ba3bc3b62df31bbf52620cc4d4759738d",
+      "sha256": "121cdbdbd64a0cf11dc24e1bafcb64ca9dd89256b31d02b3baf0f6d2bf6b8a44"
+    },
+    {
+      "id": "recipe-jar",
+      "repository": "https://github.com/sbmagar13/recipe-jar",
+      "revision": "20090062f7ab7c9b05f23193906c66bb56cc754b",
+      "sha256": "854cb5975787006f8d801f83168ac31149538b6661679c16cb05f9a142003b77"
+    }
+  ]
+}
