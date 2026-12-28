@@ -1,11 +1,11 @@
 {
-  "version": "0.3.16",
-  "notes": "PicoRunner now downloads signed setup recipes for curated GitHub apps. It verifies the recipe and installs the reviewed source revision without AI setup. Future recipes can be published independently of desktop releases.",
-  "pub_date": "2026-12-27T14:37:34.325Z",
+  "version": "0.3.18",
+  "notes": "Use the collapsible sidebar to open your apps or press Command-K to search. Web apps now run in their own Mac windows with individual Dock icons. Selecting a running app brings its existing window forward.",
+  "pub_date": "2026-12-28T14:35:57.068Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/bigmints/oven-site/releases/download/v0.3.16/PicoRunner_0.3.16_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRS1VoUkllUEp1L2N1U2oxRmJmMHRJLzlYREZQNEM2MjJnRUlLSFY3T0dFUmN2UG1ycUxaTU8vS3F3bHg5Vk9WU2hWL2xTbTBremZlVkRUVWZZOFFxMlFLQ2xiYTVkRnc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzgyMjM4CWZpbGU6UGljb1J1bm5lcl8wLjMuMTZfYWFyY2g2NC5hcHAudGFyLmd6CnJETVU2VGRVZndqcTVRZWlUWmVmWE5pNmhrdWdSOCt0dU5wc0M1Z2I0K2lIM1VvM29BOEhSTUlxY254TG5TcE1QWi9PRnFZbi94OEwxV3lIOVM2d0JnPT0K"
+      "url": "https://github.com/bigmints/oven-site/releases/download/v0.3.18/PicoRunner_0.3.18_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRS1VoUkllUEp1L2RldU50RndzYXVFTHI0a1pXQUNKMlNYSThVM2JVRmRYMzZYVE9TSnVzNDVjOC95N1dpb0E1M1V4Sjl5QVJOdUtNMm5oOEdPS0Z2T0FBaXNQelNQdVFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDY4NTU2CWZpbGU6UGljb1J1bm5lcl8wLjMuMThfYWFyY2g2NC5hcHAudGFyLmd6CjNoTkExdlEvRWM3VkRKRnVHZHdHT3VDalFvZUdza2VYRHNlYytVM3JkOHRKOFZMVlo3MzZtbzJONzNlUjBDSnV2cTl5djczSDhndTBoMVBqMjdZbkNBPT0K"
     }
   }
 }
